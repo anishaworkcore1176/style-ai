@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StyleAI - Your Personal AI Fashion Stylist and Digital Closet">
+    <meta name="theme-color" content="#0f0f1e">
+    <title>StyleAI - AI Digital Fashion Closet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Interactive Background -->
+    <div id="background-container">
+        <canvas id="particle-canvas"></canvas>
+        <div id="gradient-mesh"></div>
+        <div id="mouse-light"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen active">
+        <div class="loading-container">
+            <div class="loading-circle"></div>
+            <h2>StyleAI</h2>
+            <p>Loading your fashion intelligence...</p>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">StyleAI</span>
+            </div>
+            <button id="sidebar-toggle" class="sidebar-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="#" data-page="home" class="menu-item active">
+                <span class="icon">🏠</span>
+                <span class="text">Home</span>
+            </a></li>
+            <li><a href="#" data-page="closet" class="menu-item">
+                <span class="icon">👗</span>
+                <span class="text">My Closet</span>
+            </a></li>
+            <li><a href="#" data-page="stylist" class="menu-item">
+                <span class="icon">🤖</span>
+                <span class="text">AI Stylist</span>
+            </a></li>
+            <li><a href="#" data-page="generator" class="menu-item">
+                <span class="icon">✨</span>
+                <span class="text">Outfit Generator</span>
+            </a></li>
+            <li><a href="#" data-page="tryon" class="menu-item">
+                <span class="icon">📸</span>
+                <span class="text">Virtual Try-On</span>
+            </a></li>
+            <li><a href="#" data-page="planner" class="menu-item">
+                <span class="icon">📅</span>
+                <span class="text">Outfit Planner</span>
+            </a></li>
+            <li><a href="#" data-page="favorites" class="menu-item">
+                <span class="icon">❤️</span>
+                <span class="text">Favorites</span>
+            </a></li>
+            <li><a href="#" data-page="settings" class="menu-item">
+                <span class="icon">⚙️</span>
+                <span class="text">Settings</span>
+            </a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button id="theme-toggle" class="theme-toggle" title="Toggle dark/light mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 id="page-title">Welcome to StyleAI</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" id="global-search" placeholder="Search your wardrobe...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button id="notifications-btn" class="notification-btn">
+                    <span class="bell-icon">🔔</span>
+                    <span class="notification-badge">2</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Pages Container -->
+        <div class="pages-container">
+
+            <!-- HOME PAGE -->
+            <section id="page-home" class="page active">
+                <div class="dashboard-grid">
+                    <!-- Quick Stats -->
+                    <div class="dashboard-card stats-card glassmorphism">
+                        <div class="card-header">
+                            <h3>Wardrobe Stats</h3>
+                            <span class="icon">📊</span>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat">
+                                <div class="stat-value" id="stat-total-items">0</div>
+                                <div class="stat-label">Total Items</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="stat-categories">0</div>
+                                <div class="stat-label">Categories</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="stat-favorites">0</div>
+                                <div class="stat-label">Favorites</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value" id="stat-outfits">0</div>
+                                <div class="stat-label">Outfits</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Welcome Card -->
+                    <div class="dashboard-card welcome-card glassmorphism">
+                        <h3>Welcome Back!</h3>
+                        <p id="welcome-message">Let's create amazing outfits today</p>
+                        <button class="btn btn-primary" onclick="app.navigateTo('stylist')">
+                            Ask AI Stylist
+                        </button>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="dashboard-card quick-actions glassmorphism">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="app.navigateTo('closet')">
+                                <span>📸</span>
+                                <span>Upload Clothes</span>
+                            </button>
+                            <button class="action-btn" onclick="app.navigateTo('generator')">
+                                <span>✨</span>
+                                <span>Generate Outfit</span>
+                            </button>
+                            <button class="action-btn" onclick="app.navigateTo('planner')">
+                                <span>📅</span>
+                                <span>Plan Week</span>
+                            </button>
+                            <button class="action-btn" onclick="app.navigateTo('tryon')">
+                                <span>👥</span>
+                                <span>Try On</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Weather Section -->
+                    <div class="dashboard-card weather-card glassmorphism">
+                        <h3>Today's Weather</h3>
+                        <div id="weather-info">
+                            <p class="loading-text">Detecting weather...</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm" id="weather-outfit-btn">
+                            Get Outfit Suggestion
+                        </button>
+                    </div>
+
+                    <!-- Recent Outfits -->
+                    <div class="dashboard-card recent-outfits glassmorphism">
+                        <div class="card-header">
+                            <h3>Recent Outfits</h3>
+                            <a href="#" data-page="planner" class="view-all">View All →</a>
+                        </div>
+                        <div id="recent-outfits-container" class="recent-outfits-grid">
+                            <p class="empty-message">No outfits yet. Create your first outfit!</p>
+                        </div>
+                    </div>
+
+                    <!-- AI Tips -->
+                    <div class="dashboard-card tips-card glassmorphism">
+                        <div class="card-header">
+                            <h3>AI Fashion Tips</h3>
+                            <span class="icon">💡</span>
+                        </div>
+                        <div id="fashion-tips-container">
+                            <p class="loading-text">Generating tips...</p>
+                        </div>
+                    </div>
+
+                    <!-- Most Worn Items -->
+                    <div class="dashboard-card most-worn glassmorphism">
+                        <h3>Most Worn Items</h3>
+                        <div id="most-worn-container" class="most-worn-grid">
+                            <p class="empty-message">No usage data yet</p>
+                        </div>
+                    </div>
+
+                    <!-- Wardrobe Health -->
+                    <div class="dashboard-card health-card glassmorphism">
+                        <h3>Wardrobe Health</h3>
+                        <div class="health-score">
+                            <div class="score-circle">
+                                <span id="health-score">0%</span>
+                            </div>
+                            <div class="health-details">
+                                <p id="health-message">Add items to improve wardrobe health</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CLOSET PAGE -->
+            <section id="page-closet" class="page">
+                <div class="closet-container">
+                    <!-- Upload Section -->
+                    <div class="upload-section glassmorphism">
+                        <div class="upload-area" id="upload-area">
+                            <div class="upload-icon">👗</div>
+                            <h3>Upload Clothing Item</h3>
+                            <p>Drag and drop your clothing images or click to browse</p>
+                            <input type="file" id="file-input" accept="image/*" multiple hidden>
+                        </div>
+                    </div>
+
+                    <!-- Filter & Sort -->
+                    <div class="filter-section glassmorphism">
+                        <div class="filter-group">
+                            <label>Category:</label>
+                            <select id="category-filter">
+                                <option value="">All Categories</option>
+                                <option value="tops">Tops</option>
+                                <option value="bottoms">Bottoms</option>
+                                <option value="dresses">Dresses</option>
+                                <option value="footwear">Footwear</option>
+                                <option value="accessories">Accessories</option>
+                                <option value="outerwear">Outerwear</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Color:</label>
+                            <select id="color-filter">
+                                <option value="">All Colors</option>
+                                <option value="black">Black</option>
+                                <option value="white">White</option>
+                                <option value="red">Red</option>
+                                <option value="blue">Blue</option>
+                                <option value="green">Green</option>
+                                <option value="yellow">Yellow</option>
+                                <option value="purple">Purple</option>
+                                <option value="pink">Pink</option>
+                                <option value="brown">Brown</option>
+                                <option value="gray">Gray</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Season:</label>
+                            <select id="season-filter">
+                                <option value="">All Seasons</option>
+                                <option value="spring">Spring</option>
+                                <option value="summer">Summer</option>
+                                <option value="fall">Fall</option>
+                                <option value="winter">Winter</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Occasion:</label>
+                            <select id="occasion-filter">
+                                <option value="">All Occasions</option>
+                                <option value="casual">Casual</option>
+                                <option value="formal">Formal</option>
+                                <option value="party">Party</option>
+                                <option value="work">Work</option>
+                                <option value="sports">Sports</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-secondary" id="reset-filters">Reset Filters</button>
+                    </div>
+
+                    <!-- Wardrobe Grid -->
+                    <div id="wardrobe-grid" class="wardrobe-grid">
+                        <p class="empty-message">No items yet. Upload your first clothing item!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STYLIST PAGE (AI Chat) -->
+            <section id="page-stylist" class="page">
+                <div class="stylist-container">
+                    <div class="chat-window glassmorphism">
+                        <!-- Chat Header -->
+                        <div class="chat-header">
+                            <div class="stylist-info">
+                                <div class="stylist-avatar">🤖</div>
+                                <div>
+                                    <h3>StyleAI Stylist</h3>
+                                    <p>Your Personal Fashion Expert</p>
+                                </div>
+                            </div>
+                            <button id="chat-info-btn" class="info-btn">ℹ️</button>
+                        </div>
+
+                        <!-- Chat Messages -->
+                        <div id="chat-messages" class="chat-messages">
+                            <div class="message bot-message">
+                                <div class="message-content">
+                                    <p>Hello! I'm your personal AI fashion stylist. I can help you with outfit suggestions, color matching, styling advice, and much more. What would you like to know?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Suggestions -->
+                        <div id="quick-suggestions" class="quick-suggestions">
+                            <button class="suggestion-btn" data-query="What should I wear today?">What should I wear today?</button>
+                            <button class="suggestion-btn" data-query="Suggest an outfit for an interview">Interview outfit</button>
+                            <button class="suggestion-btn" data-query="What matches with black jeans?">Matches black jeans</button>
+                            <button class="suggestion-btn" data-query="Give me a casual outfit suggestion">Casual outfit</button>
+                        </div>
+
+                        <!-- Chat Input -->
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Ask me anything about fashion...">
+                            <button id="send-message-btn" class="send-btn">➤</button>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Info Panel -->
+                    <div class="stylist-sidebar glassmorphism">
+                        <h3>Quick Tips</h3>
+                        <div id="stylist-tips" class="tips-list">
+                            <div class="tip">
+                                <strong>Color Matching:</strong>
+                                <p>Complementary colors sit opposite on the color wheel for bold looks.</p>
+                            </div>
+                            <div class="tip">
+                                <strong>Proportions:</strong>
+                                <p>Balance loose tops with fitted bottoms and vice versa.</p>
+                            </div>
+                            <div class="tip">
+                                <strong>Layering:</strong>
+                                <p>Master layering for versatile, season-appropriate outfits.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OUTFIT GENERATOR PAGE -->
+            <section id="page-generator" class="page">
+                <div class="generator-container">
+                    <!-- Settings Panel -->
+                    <div class="generator-settings glassmorphism">
+                        <h3>Generate Outfit</h3>
+                        
+                        <div class="setting-group">
+                            <label>Outfit Type:</label>
+                            <div class="button-group">
+                                <button class="toggle-btn active" data-type="casual">Casual</button>
+                                <button class="toggle-btn" data-type="formal">Formal</button>
+                                <button class="toggle-btn" data-type="party">Party</button>
+                                <button class="toggle-btn" data-type="work">Work</button>
+                                <button class="toggle-btn" data-type="sports">Sports</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label>Season:</label>
+                            <div class="button-group">
+                                <button class="toggle-btn active" data-season="all">All Seasons</button>
+                                <button class="toggle-btn" data-season="spring">Spring</button>
+                                <button class="toggle-btn" data-season="summer">Summer</button>
+                                <button class="toggle-btn" data-season="fall">Fall</button>
+                                <button class="toggle-btn" data-season="winter">Winter</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label>Color Preference:</label>
+                            <div class="color-inputs">
+                                <input type="text" id="primary-color" placeholder="Primary (e.g., black, blue)">
+                                <input type="text" id="secondary-color" placeholder="Secondary (optional)">
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" id="generate-btn">Generate Outfit ✨</button>
+                    </div>
+
+                    <!-- Generated Outfit Display -->
+                    <div class="outfit-display glassmorphism">
+                        <div id="outfit-result" class="outfit-result">
+                            <p class="loading-text">Configure and generate an outfit to get started</p>
+                        </div>
+
+                        <div class="outfit-actions" id="outfit-actions" style="display:none;">
+                            <button class="btn btn-primary" id="save-outfit-btn">❤️ Save to Favorites</button>
+                            <button class="btn btn-secondary" id="regenerate-btn">🔄 Generate New</button>
+                            <button class="btn btn-secondary" id="schedule-outfit-btn">📅 Schedule</button>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Score and Details -->
+                    <div class="outfit-details glassmorphism" id="outfit-details" style="display:none;">
+                        <div class="confidence-score">
+                            <h4>AI Confidence Score</h4>
+                            <div class="score-bar">
+                                <div class="score-fill" id="confidence-fill"></div>
+                            </div>
+                            <p id="confidence-text">Score: 0%</p>
+                        </div>
+
+                        <div class="outfit-breakdown">
+                            <h4>Outfit Breakdown</h4>
+                            <div id="outfit-breakdown-list" class="breakdown-list">
+                                <!-- Items will be listed here -->
+                            </div>
+                        </div>
+
+                        <div class="styling-notes">
+                            <h4>Styling Tips</h4>
+                            <div id="styling-notes-text" class="notes-text">
+                                <!-- Tips will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIRTUAL TRY-ON PAGE -->
+            <section id="page-tryon" class="page">
+                <div class="tryon-container">
+                    <!-- User Photo Upload -->
+                    <div class="tryon-photo-section glassmorphism">
+                        <h3>Upload Your Photo</h3>
+                        <div class="tryon-upload-area" id="tryon-upload-area">
+                            <div class="upload-icon">📸</div>
+                            <p>Upload a full-body photo to try on outfits</p>
+                            <input type="file" id="tryon-file-input" accept="image/*" hidden>
+                        </div>
+                        <div id="tryon-photo-preview" style="display:none;">
+                            <img id="tryon-preview-img" alt="Your photo">
+                        </div>
+                    </div>
+
+                    <!-- Outfit Selector -->
+                    <div class="tryon-outfit-section glassmorphism">
+                        <h3>Select Outfit to Try On</h3>
+                        <div id="tryon-outfit-list" class="outfit-list">
+                            <p class="empty-message">Generate or save an outfit first</p>
+                        </div>
+                    </div>
+
+                    <!-- Try-On Display -->
+                    <div class="tryon-display glassmorphism">
+                        <h3>Virtual Try-On Result</h3>
+                        <div id="tryon-result" class="tryon-result">
+                            <p class="loading-text">Upload a photo and select an outfit to preview</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PLANNER PAGE (Outfit Calendar) -->
+            <section id="page-planner" class="page">
+                <div class="planner-container">
+                    <!-- Calendar View -->
+                    <div class="calendar-section glassmorphism">
+                        <div class="calendar-header">
+                            <button id="prev-month" class="nav-btn">← Previous</button>
+                            <h3 id="current-month">Month, Year</h3>
+                            <button id="next-month" class="nav-btn">Next →</button>
+                        </div>
+                        <div class="calendar-view">
+                            <div class="weekdays">
+                                <div class="weekday">Sun</div>
+                                <div class="weekday">Mon</div>
+                                <div class="weekday">Tue</div>
+                                <div class="weekday">Wed</div>
+                                <div class="weekday">Thu</div>
+                                <div class="weekday">Fri</div>
+                                <div class="weekday">Sat</div>
+                            </div>
+                            <div id="calendar-grid" class="calendar-grid">
+                                <!-- Days will be generated -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Outfit Details for Selected Day -->
+                    <div class="day-details-section glassmorphism">
+                        <h3>Selected Day Outfit</h3>
+                        <div id="day-outfit-details">
+                            <p class="empty-message">Click on a day to view or plan an outfit</p>
+                        </div>
+                        <button class="btn btn-primary" id="assign-outfit-btn" style="display:none;">
+                            Assign Outfit
+                        </button>
+                    </div>
+
+                    <!-- Outfit Suggestions for Selected Day -->
+                    <div class="suggestions-section glassmorphism">
+                        <h3>AI Suggestions for Selected Day</h3>
+                        <div id="day-suggestions">
+                            <p class="empty-message">Select a day to get suggestions</p>
+                        </div>
+                    </div>
+
+                    <!-- Outfit History -->
+                    <div class="history-section glassmorphism">
+                        <h3>Recent Outfit History</h3>
+                        <div id="outfit-history" class="history-list">
+                            <p class="empty-message">No outfit history yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAVORITES PAGE -->
+            <section id="page-favorites" class="page">
+                <div class="favorites-container">
+                    <!-- Filter Options -->
+                    <div class="favorites-filter glassmorphism">
+                        <h3>Filter Favorites</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="outfits">Outfits</button>
+                            <button class="filter-btn" data-filter="items">Items</button>
+                            <button class="filter-btn" data-filter="looks">Looks</button>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Grid -->
+                    <div id="favorites-grid" class="favorites-grid">
+                        <p class="empty-message">No favorites yet. Save outfits and items you love!</p>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div class="favorites-stats glassmorphism">
+                        <h3>Favorites Statistics</h3>
+                        <div class="stats-group">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Favorites:</span>
+                                <span class="stat-value" id="total-favorites">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Most Frequent Style:</span>
+                                <span class="stat-value" id="most-frequent-style">—</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Color Preference:</span>
+                                <span class="stat-value" id="color-preference">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS PAGE -->
+            <section id="page-settings" class="page">
+                <div class="settings-container">
+                    <!-- Theme Settings -->
+                    <div class="settings-card glassmorphism">
+                        <h3>🎨 Appearance</h3>
+                        <div class="setting-item">
+                            <label>Theme:</label>
+                            <div class="theme-options">
+                                <button class="theme-option" data-theme="auto">Auto</button>
+                                <button class="theme-option" data-theme="light">Light</button>
+                                <button class="theme-option" data-theme="dark">Dark</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preference Settings -->
+                    <div class="settings-card glassmorphism">
+                        <h3>👔 Fashion Preferences</h3>
+                        <div class="setting-item">
+                            <label>Preferred Style:</label>
+                            <select id="preferred-style">
+                                <option value="casual">Casual</option>
+                                <option value="formal">Formal</option>
+                                <option value="bohemian">Bohemian</option>
+                                <option value="minimalist">Minimalist</option>
+                                <option value="vintage">Vintage</option>
+                                <option value="streetwear">Streetwear</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Favorite Colors:</label>
+                            <input type="text" id="favorite-colors" placeholder="e.g., black, navy, white">
+                        </div>
+                        <div class="setting-item">
+                            <label>Climate:</label>
+                            <select id="climate-setting">
+                                <option value="tropical">Tropical</option>
+                                <option value="temperate">Temperate</option>
+                                <option value="cold">Cold</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- AI Settings -->
+                    <div class="settings-card glassmorphism">
+                        <h3>🤖 AI Preferences</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="ai-recommendations" checked>
+                                Enable AI Recommendations
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="weather-suggestions" checked>
+                                Enable Weather-Based Suggestions
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="daily-tips" checked>
+                                Daily Fashion Tips
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="settings-card glassmorphism">
+                        <h3>💾 Data Management</h3>
+                        <button class="btn btn-secondary" id="export-data-btn">
+                            📥 Export Wardrobe Data
+                        </button>
+                        <button class="btn btn-secondary" id="import-data-btn">
+                            📤 Import Wardrobe Data
+                        </button>
+                        <input type="file" id="import-file-input" accept=".json" hidden>
+                        <button class="btn btn-danger" id="clear-data-btn">
+                            🗑️ Clear All Data
+                        </button>
+                    </div>
+
+                    <!-- About -->
+                    <div class="settings-card glassmorphism">
+                        <h3>ℹ️ About StyleAI</h3>
+                        <p>StyleAI v1.0.0</p>
+                        <p>Your personal AI fashion stylist and digital closet companion.</p>
+                        <p>Built with ❤️ using Pure HTML, CSS, and JavaScript</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal Templates -->
+    <!-- Item Details Modal -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <img id="item-modal-image" src="" alt="Item">
+                <div class="item-details">
+                    <h3 id="item-modal-name"></h3>
+                    <div class="item-info">
+                        <p><strong>Category:</strong> <span id="item-modal-category"></span></p>
+                        <p><strong>Color:</strong> <span id="item-modal-color"></span></p>
+                        <p><strong>Season:</strong> <span id="item-modal-season"></span></p>
+                        <p><strong>Occasion:</strong> <span id="item-modal-occasion"></span></p>
+                        <p><strong>Times Worn:</strong> <span id="item-modal-worn">0</span></p>
+                        <p><strong>Added:</strong> <span id="item-modal-date"></span></p>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-primary" id="item-favorite-btn">♥ Add to Favorites</button>
+                        <button class="btn btn-secondary" id="item-edit-btn">✏️ Edit</button>
+                        <button class="btn btn-danger" id="item-delete-btn">🗑️ Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content modal-sm">
+            <div class="modal-body">
+                <h3 id="confirm-title">Confirm</h3>
+                <p id="confirm-message"></p>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="confirm-cancel">Cancel</button>
+                    <button class="btn btn-primary" id="confirm-ok">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Outfit Modal -->
+    <div id="outfit-modal" class="modal">
+        <div class="modal-content modal-lg">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <h3>Outfit Details</h3>
+                <div id="outfit-modal-content" class="outfit-modal-content">
+                    <!-- Outfit items will be displayed here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="outfit-modal-close">Close</button>
+                    <button class="btn btn-primary" id="outfit-modal-wear">Wear This Outfit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
